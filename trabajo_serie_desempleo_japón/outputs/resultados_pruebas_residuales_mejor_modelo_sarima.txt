@@ -1,0 +1,66 @@
+================================================
+RESULTADOS DE VALIDACIÓN DE SUPUESTOS
+MEJOR MODELO SARIMA
+================================================
+
+Modelo evaluado: SARIMA(1,1,3)(0,0,2)[12] 
+
+================================================
+1. PRUEBA LJUNG-BOX
+================================================
+
+H0: No hay autocorrelación en los residuales.
+H1: Hay autocorrelación en los residuales.
+
+  lag   lb_stat lb_pvalue
+1  12  4.896596 0.5571423
+2  24 14.030344 0.7271110
+3  36 29.247821 0.5046075
+4  48 44.371993 0.3719950
+
+Interpretación:
+Todos los p-value son mayores a 0.05.
+No se rechaza H0.
+Conclusión: no hay evidencia de autocorrelación en los residuales.
+
+================================================
+2. PRUEBA JARQUE-BERA DE NORMALIDAD
+================================================
+
+H0: Los residuales siguen una distribución normal.
+H1: Los residuales no siguen una distribución normal.
+
+
+	Jarque Bera Test
+
+data:  residuales
+X-squared = 4.2741, df = 2, p-value = 0.118
+
+
+Interpretación:
+El p-value es mayor a 0.05.
+No se rechaza H0.
+Conclusión: los residuales pueden considerarse normales.
+
+================================================
+3. PRUEBA ARCH DE HETEROCEDASTICIDAD
+================================================
+
+H0: No hay efectos ARCH.
+H1: Hay efectos ARCH.
+
+
+	ARCH LM-test; Null hypothesis: no ARCH effects
+
+data:  residuales
+Chi-squared = 34.702, df = 12, p-value = 0.0005223
+
+
+Interpretación:
+El p-value es menor o igual a 0.05.
+Se rechaza H0.
+Conclusión: hay evidencia de efectos ARCH o heterocedasticidad condicional.
+
+================================================
+FIN DEL REPORTE
+================================================
